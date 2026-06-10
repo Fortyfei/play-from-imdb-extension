@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "IMDb Play Button",
+    "version": "1.0",
+    "description": "Adds a Play button to IMDb movie pages that opens the same page on playimdb.com.",
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.imdb.com/title/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "styles.css"
+            ]
+        }
+    ]
+}
