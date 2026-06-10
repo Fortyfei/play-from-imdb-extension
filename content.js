@@ -1,30 +1,30 @@
 function addPlayButton() {
-    // Avoid duplicates
-    if (document.getElementById("playimdb-button")) {
-        return;
-    }
+    if (document.getElementById("playimdb-button")) return;
 
-    // IMDb title pages typically have the movie title in an h1
-    const titleElement = document.querySelector("h1");
+    const h1 = document.querySelector("h1");
+    if (!h1) return;
 
-    if (!titleElement) {
-        return;
-    }
+    const wrapper = document.createElement("div");
+    wrapper.style.display = "flex";
+    wrapper.style.alignItems = "center";
+    wrapper.style.gap = "12px";
+
+    h1.parentNode.insertBefore(wrapper, h1);
+
+    wrapper.appendChild(h1);
 
     const button = document.createElement("button");
     button.id = "playimdb-button";
-    button.textContent = "▶ Play";
+    button.innerHTML = "▶";
 
-    button.addEventListener("click", () => {
-        const playUrl = window.location.href.replace(
+    button.onclick = () => {
+        location.href = location.href.replace(
             "www.imdb.com",
             "www.playimdb.com"
         );
+    };
 
-        window.location.href = playUrl;
-    });
-
-    titleElement.insertAdjacentElement("afterend", button);
+    wrapper.prepend(button);
 }
 
 function init() {
